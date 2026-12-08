@@ -1,0 +1,112 @@
+/* Uni/27: 1-bit dither x Fukibokashi. Palette */
+:root{
+  --ink:#0A1633;--deep:#0E1F52;--blue:#1E3F8F;--blue2:#2A56B0;--line:#22448F;
+  --cream:#FBF3CF;--paper:#F6F1DE;--muted:#A9BCE0;--mint:#8FE3CF;--mintL:#DDF7EE;--mintD:#2E7F72;
+  --hot:#FF7A4D;--tiger:#F2853A;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);overscroll-behavior:none}
+body{font-family:Rubik,system-ui,sans-serif;color:var(--paper);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:var(--mint)}
+.px{font-family:"Chakra Petch",Rubik,sans-serif;letter-spacing:-.02em}
+
+/* Screen: dithered night with a stippled bokashi sky fading in from the top */
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;padding-top:var(--safe-t);
+  background:repeating-conic-gradient(#0F2050 0 25%,#0A1633 0 50%) 0 0/2px 2px}
+.scr::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;
+  background:radial-gradient(#9FE3D3 .8px,transparent 1px) 0 0/3px 3px,radial-gradient(#FBF3CF .8px,transparent 1px) 1.5px 1.5px/3px 3px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 38%);mask-image:linear-gradient(180deg,#000,transparent 38%)}
+.scr>*{position:relative}
+.view{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{width:0;height:0}
+
+/* Surfaces */
+.panel{border-radius:28px;color:var(--paper);
+  background:radial-gradient(rgba(159,227,211,.22) .7px,transparent .8px) 0 0/3px 3px,linear-gradient(180deg,#2A56B0,#17357F 70%,#132C6C);
+  box-shadow:inset 0 2px 0 #4A74C9,0 10px 0 rgba(0,0,0,.55)}
+.inset{background:var(--ink);border-radius:18px;box-shadow:inset 0 -3px 0 var(--line)}
+.pill{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;border-radius:999px;background:var(--ink);
+  box-shadow:inset 0 3px 0 var(--line),0 3px 0 rgba(0,0,0,.6);color:var(--paper);font-weight:700;font-size:15px;text-align:left;width:100%;flex:none}
+.pill small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+.pill .grow{flex:1;min-width:0}
+.pill .due{flex:none;font-size:13px;font-weight:700;color:var(--mint)}
+.pill.on{box-shadow:inset 0 0 0 2px var(--mint),0 3px 0 rgba(0,0,0,.6)}
+.done{opacity:.5}.done b{text-decoration:line-through}
+
+/* Dither tones */
+.d25{background:repeating-conic-gradient(var(--deep) 0 25%,transparent 0 100%) 0 0/2px 2px}
+.d50{background:repeating-conic-gradient(var(--deep) 0 25%,transparent 0 50%) 0 0/2px 2px}
+.grain{background:radial-gradient(rgba(14,31,82,.28) .6px,transparent .8px) 0 0/3px 3px}
+.g50{background:repeating-conic-gradient(var(--mint) 0 25%,var(--ink) 0 50%) 0 0/2px 2px}
+.r50{background:repeating-conic-gradient(var(--hot) 0 25%,var(--ink) 0 50%) 0 0/2px 2px}
+.bar{position:relative;height:8px;border-radius:99px;background:var(--deep);overflow:hidden}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+
+/* Buttons */
+.btn{height:50px;border-radius:999px;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px}
+.btn.primary{background:var(--mint);color:var(--ink);box-shadow:inset 0 2px 0 var(--mintL),0 3px 0 var(--mintD)}
+.btn.ghost{background:var(--ink);color:var(--paper);box-shadow:inset 0 2px 0 var(--line),0 3px 0 #000}
+.chip{height:38px;padding:0 16px;border-radius:999px;font-weight:700;font-size:13px;background:var(--blue);color:var(--paper);box-shadow:inset 0 2px 0 #4A74C9,0 3px 0 #000;flex:none}
+.chip.on{background:var(--mint);color:var(--ink);box-shadow:inset 0 2px 0 var(--mintL),0 3px 0 var(--mintD)}
+.icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ink);box-shadow:inset 0 2px 0 var(--line);flex:none}
+.btn,.chip,.pill,.icon,.dock a,.cell{transition:transform .12s cubic-bezier(.34,1.56,.64,1)}
+.btn:active,.chip:active,.pill:active,.icon:active,.cell:active{transform:translateY(2px) scale(.97)}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 2px;flex:none}
+.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;letter-spacing:1px}
+.avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Chakra Petch",sans-serif;font-size:16px;text-shadow:0 1px 0 #000;box-shadow:0 3px 0 #000}
+h1{font-family:"Chakra Petch",sans-serif;font-size:30px;line-height:1;margin:10px 20px 0;letter-spacing:.5px}
+.sub{color:var(--muted);font-size:13px;margin:6px 20px 0}
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* Dock */
+.dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 16px calc(14px + var(--safe-b));padding:8px;border-radius:999px;flex:none;
+  background:repeating-conic-gradient(#132A63 0 25%,#0A1633 0 50%) 0 0/2px 2px;box-shadow:inset 0 2px 0 var(--line),0 10px 0 rgba(0,0,0,.6)}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:999px;font-size:11px;font-weight:700;color:var(--muted);text-decoration:none}
+.dock a.on{background:var(--mint);color:var(--ink);box-shadow:inset 0 2px 0 var(--mintL),0 3px 0 var(--mintD)}
+
+/* Today cover: a dithered Fukibokashi mountain */
+.cover{width:132px;height:132px;flex:none;border-radius:18px;position:relative;overflow:hidden;box-shadow:0 4px 0 #000;
+  background:linear-gradient(180deg,#FBF3CF 0%,#D8F0D8 40%,#6FC7BE 100%)}
+.cover .mtn{position:absolute;left:10px;right:-30px;top:22px;bottom:0;clip-path:polygon(0 100%,46% 0,56% 0,100% 78%,100% 100%)}
+.cover .code{position:absolute;left:6px;top:6px;bottom:6px;background:var(--deep);color:#fff;padding:6px 2px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Chakra Petch",sans-serif;font-size:22px;line-height:1;border-radius:8px;overflow:hidden}
+.cover .tag{position:absolute;right:6px;bottom:6px;background:var(--ink);color:var(--mint);padding:1px 6px;font-family:"Chakra Petch",sans-serif;font-size:12px;border-radius:4px}
+.cloud{position:absolute;right:-6px;height:6px;border-radius:6px;background:var(--cream)}
+
+/* Tora */
+.cub{display:grid;grid-template-columns:repeat(12,5px);flex:none}
+.cub i{width:5px;height:5px;display:block}
+.bubble{background:var(--cream);color:var(--ink);border-radius:14px;padding:8px 12px;font-size:13px;font-weight:600;line-height:1.3;position:relative}
+.bubble::before{content:"";position:absolute;left:-6px;top:14px;border:6px solid transparent;border-right-color:var(--cream);border-left:0}
+
+/* Calendar */
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cell{aspect-ratio:1;border-radius:10px;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;position:relative}
+.cell.out{background:transparent}
+.cell.today{box-shadow:inset 0 0 0 2px var(--cream)}
+.cell.sel{background:var(--mint);color:var(--ink)}
+.cell .dots{display:flex;gap:2px;margin-top:2px;height:4px}
+.cell .dots b{width:4px;height:4px;border-radius:1px}
+
+/* Sheet + toast */
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(5,10,30,.7);display:flex;align-items:flex-end}
+.sheet>.panel{width:100%;border-radius:28px 28px 0 0;padding:22px 20px calc(24px + var(--safe-b));max-height:85%;overflow-y:auto}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(96px + var(--safe-b));z-index:15;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 20px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.5)}
+.toast .btn{height:40px;margin-left:auto}
+textarea,input[type=search]{width:100%;background:var(--ink);color:var(--paper);border:0;border-radius:18px;padding:14px 16px;font:500 15px Rubik,sans-serif;box-shadow:inset 0 2px 0 var(--line);outline:none}
+textarea{min-height:120px;resize:vertical}
+
+/* Motion: alive */
+@keyframes breathe{0%,100%{box-shadow:0 4px 0 #000,0 0 0 0 rgba(255,122,77,0)}50%{box-shadow:0 4px 0 #000,0 0 22px 4px rgba(255,122,77,.6)}}.alive{animation:breathe 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}.bob{animation:bob 1.8s ease-in-out infinite}
+@keyframes spark{0%{transform:rotate(var(--a)) translateY(0) scale(1);opacity:1}100%{transform:rotate(var(--a)) translateY(-90px) scale(.2);opacity:0}}
+.spk{position:absolute;left:50%;top:50%;width:8px;height:8px;animation:spark .9s ease-out forwards}
+@keyframes popin{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}.pop{animation:popin .35s ease-out}
+@keyframes eqb{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px}.eq i{width:4px;background:var(--mint);display:block;height:100%;transform-origin:bottom;animation:eqb .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.25s}.eq i:nth-child(3){animation-delay:.5s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

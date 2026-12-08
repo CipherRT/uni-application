@@ -1,0 +1,9 @@
+{
+  "appId": "mn.cipher.uni27",
+  "appName": "Uni/27",
+  "webDir": "www",
+  "backgroundColor": "#0A1633",
+  "android": {
+    "backgroundColor": "#0A1633"
+  }
+}

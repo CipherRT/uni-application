@@ -1,0 +1,17 @@
+{
+  "name": "uni27-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Uni/27: Fall 2027 application planner, as an Android app",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}
