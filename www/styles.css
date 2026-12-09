@@ -110,3 +110,16 @@ textarea{min-height:120px;resize:vertical}
 .eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px}.eq i{width:4px;background:var(--mint);display:block;height:100%;transform-origin:bottom;animation:eqb .8s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:.25s}.eq i:nth-child(3){animation-delay:.5s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 45R indigo white-paper touches: hanko seals, kumo clouds, numbered chapters */
+.chap{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:4px 10px;border-radius:999px;background:var(--ink);box-shadow:inset 0 2px 0 var(--line);font-family:"Chakra Petch",sans-serif;font-size:12px;color:var(--muted)}
+.chap b{font-family:"Noto Serif CJK JP","Noto Sans CJK JP",serif;font-weight:700;font-size:14px;color:var(--cream);letter-spacing:1px;line-height:1}
+.hanko{display:inline-flex;align-items:center;justify-content:center;border:2.5px solid #E2463A;color:#E2463A;border-radius:6px;font-family:"Noto Serif CJK JP","Noto Sans CJK JP",serif;font-weight:900;line-height:1;transform:rotate(-8deg);
+  background:radial-gradient(rgba(10,22,51,.35) .6px,transparent .8px) 0 0/3px 3px}
+.hanko.sm{width:26px;height:26px;font-size:15px;flex:none}
+.hanko.big{position:absolute;right:14px;top:14px;width:78px;height:78px;font-size:46px;border-width:4px;z-index:4;background-color:rgba(251,243,207,.92);animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{0%{transform:scale(2.4) rotate(-20deg);opacity:0}60%{transform:scale(.92) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+.kumo{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px;opacity:.85}
+.kumo i{display:block;height:4px;border-radius:4px;background:var(--cream)}
+.kumo i:nth-child(1){width:34px}.kumo i:nth-child(2){width:52px;margin-right:8px}.kumo i:nth-child(3){width:24px}
+.lrow{display:flex;align-items:center;justify-content:space-between;margin:6px 4px 0}

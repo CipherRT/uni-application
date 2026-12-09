@@ -94,7 +94,8 @@ const IC={
 const TABS=[["today","Today"],["schools","Schools"],["dates","Dates"],["docs","Docs"],["money","Money"]];
 
 /* ---------- Shared bits ---------- */
-const topBar=(leftHtml)=>`<div class="top">${leftHtml||'<span class="logo">UNI//27</span>'}<div style="display:flex;gap:8px">
+const CHAP={today:["01","今日"],schools:["02","大学"],school:["02","大学"],dates:["03","暦"],docs:["04","書類"],money:["05","予算"]};
+const topBar=(leftHtml)=>`<div class="top">${leftHtml||`<span style="display:flex;align-items:center"><span class="logo">UNI//27</span><span class="chap">${CHAP[S.view][0]}<b>${CHAP[S.view][1]}</b></span></span>`}<div style="display:flex;gap:8px">
  <button class="icon" data-act="search" aria-label="Search">${IC.search}</button>
  <button class="avatar r50" data-act="menu" aria-label="Backup and settings">C</button></div></div>`;
 const dock=()=>`<nav class="dock">${TABS.map(([k,l])=>`<a href="#" data-go="${k}" class="${(S.view===k||(k==="schools"&&S.view==="school"))?"on":""}">${IC[k]}<span>${l}</span></a>`).join("")}</nav>`;
@@ -105,7 +106,7 @@ function dueText(x){if(!x.due)return["",""];const n=left(x.due);
 function tickRow(i,showSchool){
   const d=isDone(i.key),[dt,dc]=dueText(i);
   return `<button class="pill ${d?"done":""}" data-tick="${esc(i.key)}" aria-pressed="${d}">
-   <span style="width:24px;height:24px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 3px ${d?"var(--mint)":"#4A74C9"};background:${d?"var(--mint)":"transparent"};display:flex;align-items:center;justify-content:center;color:var(--ink)">${d?IC.check.replace(/width="20" height="20"/,'width="14" height="14"'):""}</span>
+   ${d?'<span class="hanko sm" aria-hidden="true">済</span>':'<span style="width:24px;height:24px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 3px #4A74C9"></span>'}
    <span class="grow"><b>${esc(i.t)}</b>${(i.n||showSchool)?`<small>${showSchool&&i.s?esc(i.s.short)+". ":""}${esc(i.n||"")}</small>`:""}</span>
    ${dt?`<span class="due" style="color:${dc}">${dt}</span>`:""}</button>`}
 
@@ -141,15 +142,16 @@ function vToday(){
        <button class="btn primary" style="flex:1" data-tick="${esc(cur.key)}">${IC.check}Mark done</button>
        <button class="btn ghost" style="width:104px" data-act="next">Next ${IC.next}</button></div></div>`;
   }else hero=`<div style="text-align:center;padding:24px 8px"><div class="px" style="font-size:28px">ALL CLEAR</div><div class="sub" style="margin:8px 0 0">No dated tasks left. Check Docs for anything to collect.</div></div>`;
+  const stamp=party?'<span class="hanko big" aria-hidden="true">済</span>':"";
   const sparks=party?`<div aria-hidden="true" style="position:absolute;left:86px;top:86px;width:0;height:0;z-index:3">${Array.from({length:12},(_,k)=>`<span class="spk" style="--a:${k*30}deg;background:${["#F2853A","#8FE3CF","#FBF3CF","#6FC7BE"][k%4]}"></span>`).join("")}</div>`:"";
   const list=q.slice(0,10).map((t,k)=>{const[dt,dc]=dueText(t);return `<button class="pill ${k===S.cursor?"on":""}" data-pick="${k}">
      ${k===S.cursor?'<span class="eq"><i></i><i></i><i></i></span>':""}<span class="grow"><b>${esc(t.t)}</b><small>${t.s?esc(t.s.short):"You"}</small></span><span class="due" style="color:${dc}">${dt}</span></button>`}).join("");
   const O=overdue(),od=O.length?`<button class="pill" data-act="od" style="margin-top:6px;background:transparent;box-shadow:inset 0 0 0 2px var(--hot)"><span class="grow"><b style="color:var(--hot)">Missed or not ticked (${O.length})</b><small>Older tasks. Tick the ones you already did, or ignore them.</small></span>${S.showOd?"Hide":"Show"}</button>`+(S.showOd?O.map(i=>tickRow(i,true)).join(""):""):"";
   return `${topBar()}
-   <div class="panel" style="margin:12px 16px 0;padding:20px;position:relative;flex:none">${sparks}${hero}</div>
+   <div class="panel" style="margin:12px 16px 0;padding:20px;position:relative;flex:none">${stamp}${sparks}${hero}</div>
    <div class="panel scroll" style="margin:16px 16px 10px;padding:16px;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px">
     <div class="inset" style="flex:none;padding:10px 12px;display:flex;gap:12px;align-items:center">${cub(mood)}<div class="bubble pop">${esc(msg)}</div></div>
-    <div class="label" style="margin:4px 4px 0">Up next</div>${list||'<div class="sub">Nothing queued.</div>'}${od}</div>${dock()}`;
+    <div class="lrow"><span class="label">Up next</span><span class="kumo" aria-hidden="true"><i></i><i></i><i></i></span></div>${list||'<div class="sub">Nothing queued.</div>'}${od}</div>${dock()}`;
 }
 
 /* ---------- Schools ---------- */
@@ -173,7 +175,7 @@ function vSchool(){
   const s=SBY[S.school];if(!s){S.view="schools";return vSchools()}
   const nc=nextClose(s.id),p=schoolProgress(s);
   const seg=STATUS.map(([k,l])=>`<button class="chip ${st(s.id)===k?"on":""}" data-status="${k}">${l}</button>`).join("");
-  const sec=(t,b)=>b?`<div class="label" style="margin:10px 4px 0">${t}</div>${b}`:"";
+  const sec=(t,b)=>b?`<div class="lrow" style="margin-top:10px"><span class="label">${t}</span><span class="kumo" aria-hidden="true"><i></i><i></i><i></i></span></div>${b}`:"";
   const facts=(s.fit||[]).map(([a,b])=>`<div class="inset" style="padding:12px 14px"><div class="label">${esc(a)}</div><div style="font-size:14px;margin-top:4px;line-height:1.4">${esc(b)}</div></div>`).join("");
   const money=(s.money||[]).map(([a,b])=>`<div style="display:flex;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #4A74C9;font-size:14px"><span style="color:var(--muted)">${esc(a)}</span><b style="text-align:right">${esc(b)}</b></div>`).join("");
   const write=(s.write||[]).map(w=>`<div class="inset" style="padding:12px 14px"><b>${esc(w.t)}</b><div style="font-size:13px;color:var(--muted);margin-top:4px">${esc(w.d)}</div></div>`).join("")+(s.ai?`<div style="font-size:13px;color:var(--hot);padding:0 4px">${esc(s.ai)}</div>`:"");
@@ -225,7 +227,7 @@ function vDocs(){
   active().filter(s=>!isSent(s.id)).forEach(s=>collectItems(s).forEach(i=>{if(!m.has(i.key))m.set(i.key,{...i,for:[]});m.get(i.key).for.push(s.short)}));
   const items=[...m.values()],done=items.filter(i=>isDone(i.key)).length,pct=items.length?Math.round(done/items.length*100):100;
   const groups=[...GROUPS,["forms","School forms"]].map(([g,title])=>{const its=items.filter(i=>(i.doc?DOCS[i.doc].g:"forms")===g);
-    return its.length?`<div class="label" style="margin:10px 4px 0">${esc(title)}</div>`+its.map(i=>tickRow({...i,n:(i.doc?"":i.s.short+". ")+"For "+i.for.join(", ")})).join(""):""}).join("");
+    return its.length?`<div class="lrow" style="margin-top:10px"><span class="label">${esc(title)}</span><span class="kumo" aria-hidden="true"><i></i><i></i><i></i></span></div>`+its.map(i=>tickRow({...i,n:(i.doc?"":i.s.short+". ")+"For "+i.for.join(", ")})).join(""):""}).join("");
   return `${topBar()}<div style="display:flex;align-items:center;justify-content:space-between;margin:10px 20px 0"><div><h1 style="margin:0">DOCS</h1><div class="sub" style="margin:6px 0 0">Tick once, counts for every school</div></div>
     <div style="width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--mint) ${pct}%,var(--deep) 0);display:flex;align-items:center;justify-content:center"><div class="px" style="width:48px;height:48px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:15px">${pct}%</div></div></div>
    <div class="panel scroll" style="margin:14px 16px 10px;padding:14px;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px">${groups||'<div class="sub">Nothing to collect.</div>'}</div>${dock()}`;
