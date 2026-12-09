@@ -98,7 +98,7 @@ const CHAP={today:["01","今日"],schools:["02","大学"],school:["02","大学"]
 const topBar=(leftHtml)=>`<div class="top">${leftHtml||`<span style="display:flex;align-items:center"><span class="logo">UNI//27</span><span class="chap">${CHAP[S.view][0]}<b>${CHAP[S.view][1]}</b></span></span>`}<div style="display:flex;gap:8px">
  <button class="icon" data-act="search" aria-label="Search">${IC.search}</button>
  <button class="avatar r50" data-act="menu" aria-label="Backup and settings">C</button></div></div>`;
-const dock=()=>`<nav class="dock">${TABS.map(([k,l])=>`<a href="#" data-go="${k}" class="${(S.view===k||(k==="schools"&&S.view==="school"))?"on":""}">${IC[k]}<span>${l}</span></a>`).join("")}</nav>`;
+const dock=()=>`<nav class="dock" style="view-transition-name:dock">${TABS.map(([k,l])=>`<a href="#" data-go="${k}" class="${(S.view===k||(k==="schools"&&S.view==="school"))?"on":""}" ${(S.view===k||(k==="schools"&&S.view==="school"))?'style="view-transition-name:dock-on"':""}>${IC[k]}<span>${l}</span></a>`).join("")}</nav>`;
 function dueText(x){if(!x.due)return["",""];const n=left(x.due);
   if(n<0)return[x.aim?"Was "+fmt(x.due):"Overdue","var(--hot)"];
   const t=n===0?"Today":n===1?"Tomorrow":n<=14?n+" days":fmt(x.due);
@@ -148,7 +148,7 @@ function vToday(){
      ${k===S.cursor?'<span class="eq"><i></i><i></i><i></i></span>':""}<span class="grow"><b>${esc(t.t)}</b><small>${t.s?esc(t.s.short):"You"}</small></span><span class="due" style="color:${dc}">${dt}</span></button>`}).join("");
   const O=overdue(),od=O.length?`<button class="pill" data-act="od" style="margin-top:6px;background:transparent;box-shadow:inset 0 0 0 2px var(--hot)"><span class="grow"><b style="color:var(--hot)">Missed or not ticked (${O.length})</b><small>Older tasks. Tick the ones you already did, or ignore them.</small></span>${S.showOd?"Hide":"Show"}</button>`+(S.showOd?O.map(i=>tickRow(i,true)).join(""):""):"";
   return `${topBar()}
-   <div class="panel" style="margin:12px 16px 0;padding:20px;position:relative;flex:none">${stamp}${sparks}${hero}</div>
+   <div class="panel hero" style="margin:12px 16px 0;padding:20px;position:relative;flex:none;view-transition-name:hero">${stamp}${sparks}${hero}</div>
    <div class="panel scroll" style="margin:16px 16px 10px;padding:16px;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px">
     <div class="inset" style="flex:none;padding:10px 12px;display:flex;gap:12px;align-items:center">${cub(mood)}<div class="bubble pop">${esc(msg)}</div></div>
     <div class="lrow"><span class="label">Up next</span><span class="kumo" aria-hidden="true"><i></i><i></i><i></i></span></div>${list||'<div class="sub">Nothing queued.</div>'}${od}</div>${dock()}`;
@@ -161,7 +161,7 @@ function vSchools(){
    .map(s=>({s,nc:nextClose(s.id)})).sort((a,b)=>(a.nc?dn(sortDate(a.nc)):9e9)-(b.nc?dn(sortDate(b.nc)):9e9));
   const html=rows.map(({s,nc})=>{const p=schoolProgress(s),hot=nc&&left(sortDate(nc))<=7;
    return `<button class="pill" data-school="${s.id}" style="min-height:70px">
-    <span style="width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--ink);background:${hot?"var(--hot)":"var(--mint)"};box-shadow:0 3px 0 #000">${esc(s.ic.toUpperCase())}</span>
+    <span class="sb" style="width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--ink);background:${hot?"var(--hot)":"var(--mint)"};box-shadow:0 3px 0 #000">${esc(s.ic.toUpperCase())}</span>
     <span class="grow"><b>${esc(s.short)}</b><span class="bar" style="display:block;margin-top:6px"><i class="${hot?"r50":"g50"}" style="width:${Math.max(3,p*100)}%"></i></span><small>${esc(STATUS.find(x=>x[0]===st(s.id))[1])} · ${esc(s.odds)}</small></span>
     <span style="text-align:right;flex:none"><span class="due" style="color:${hot?"var(--hot)":"var(--mint)"}">${nc?fmt(sortDate(nc)):isSent(s.id)?"Sent":"—"}</span><small style="display:block">${s.m!=null?s.m+'M₮':'Aid-based'}</small></span></button>`}).join("");
   return `${topBar()}<h1>SCHOOLS</h1>
@@ -184,7 +184,7 @@ function vSchool(){
   return `${topBar(`<button class="icon" data-go="schools" aria-label="Back" style="color:var(--mint)">${IC.back}</button>`)}
    <div class="scroll" style="flex:1;min-height:0;padding:12px 16px 10px;display:flex;flex-direction:column;gap:12px">
     <div class="panel" style="padding:20px;display:flex;gap:16px;align-items:center;flex:none">
-     <div style="width:64px;height:76px;border-radius:14px;background:var(--cream);position:relative;flex:none;overflow:hidden;box-shadow:0 4px 0 #000"><div class="grain" style="position:absolute;inset:0"></div><div style="position:absolute;left:6px;top:6px;bottom:6px;width:20px;background:var(--deep);border-radius:6px"></div><div class="px" style="position:absolute;right:6px;bottom:4px;color:var(--ink);font-size:20px">${esc(s.ic.toUpperCase())}</div></div>
+     <div style="width:64px;height:76px;border-radius:14px;background:var(--cream);position:relative;flex:none;overflow:hidden;box-shadow:0 4px 0 #000;view-transition-name:school-badge"><div class="grain" style="position:absolute;inset:0"></div><div style="position:absolute;left:6px;top:6px;bottom:6px;width:20px;background:var(--deep);border-radius:6px"></div><div class="px" style="position:absolute;right:6px;bottom:4px;color:var(--ink);font-size:20px">${esc(s.ic.toUpperCase())}</div></div>
      <div style="min-width:0"><div class="px" style="font-size:24px;line-height:1">${esc(s.short.toUpperCase())}</div><div style="font-size:13px;color:var(--muted);margin-top:6px;line-height:1.3">${esc(s.name)}<br>${esc(s.prog)}</div></div></div>
     <div class="scroll" style="display:flex;gap:8px;overflow-x:auto;flex:none;padding-bottom:4px">${seg}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none">
@@ -268,14 +268,24 @@ function sheetHtml(){
 /* ---------- Render ---------- */
 const VIEWS={today:vToday,schools:vSchools,school:vSchool,dates:vDates,docs:vDocs,money:vMoney};
 const app=document.getElementById("app");
+function stagger(){let i=0;app.querySelectorAll(".view.enter .pill, .view.enter .panel, .view.enter .cell").forEach(el=>el.style.setProperty("--i",Math.min(i++,14)))}
 function render(){
   const sc=app.querySelector(".view .scroll.panel, .view>.scroll"),y=sc?sc.scrollTop:0,same=render.last===S.view+S.school;
-  app.innerHTML=`<div class="view">${(VIEWS[S.view]||vToday)()}</div>${sheetHtml()}${toast?`<div class="toast pop">${esc(toast.msg)}<button class="btn ghost" data-act="undo">Undo</button></div>`:""}`;
-  render.last=S.view+S.school;
+  app.innerHTML=`<div class="view${render.enter?" enter":""}">${(VIEWS[S.view]||vToday)()}</div>${sheetHtml()}${toast?`<div class="toast pop">${esc(toast.msg)}<button class="btn ghost" data-act="undo">Undo</button></div>`:""}`;
+  render.last=S.view+S.school;if(render.enter)stagger();
   if(same){const n=app.querySelector(".view .scroll.panel, .view>.scroll");if(n)n.scrollTop=y}
   const q=document.getElementById("q");if(q&&sheet&&sheet.focus){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
 }
-function go(v){S.view=v;sheet=null;save();render();const sc=app.querySelector(".scroll");if(sc)sc.scrollTop=0}
+const ORDER=["today","schools","school","dates","docs","money"];
+function morph(fn,dir){
+  document.documentElement.dataset.dir=dir||"none";
+  if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.startViewTransition(fn)}else fn();
+}
+function go(v,dirHint){
+  if(v===S.view&&!sheet)return;
+  const dir=dirHint||(ORDER.indexOf(v)>ORDER.indexOf(S.view)?"fwd":"back");
+  morph(()=>{S.view=v;sheet=null;save();render.enter=true;render();render.enter=false;const sc=app.querySelector(".scroll");if(sc)sc.scrollTop=0},dir);
+}
 
 app.addEventListener("click",e=>{
   const el=e.target.closest("[data-tick],[data-go],[data-act],[data-pick],[data-school],[data-filter],[data-status],[data-day],[data-month],[data-budget],[data-stop]");
@@ -283,18 +293,18 @@ app.addEventListener("click",e=>{
   if(d.stop&&!e.target.closest("button,a,input,textarea"))return;
   if(el.tagName==="A"&&!d.go)return; // external link
   e.preventDefault();
-  if(d.tick)return tick(d.tick);
+  if(d.tick)return morph(()=>tick(d.tick));
   if(d.go)return go(d.go);
-  if(d.pick){S.cursor=+d.pick;save();return render()}
-  if(d.school){S.school=d.school;sheet=null;return go("school")}
-  if(d.filter){S.filter=d.filter;save();return render()}
-  if(d.status){S.status[S.school]=d.status;save();if(navigator.vibrate)navigator.vibrate(10);return render()}
-  if(d.day){S.calDay=d.day;save();return render()}
-  if(d.month){const[y,m]=parts(S.cal),dt=new Date(y,m-1+(+d.month),1);S.cal=`${dt.getFullYear()}-${pad(dt.getMonth()+1)}`;S.calDay=S.cal+"-01";save();return render()}
-  if(d.budget){S.budget=+d.budget;save();return render()}
+  if(d.pick){return morph(()=>{S.cursor=+d.pick;save();render()})}
+  if(d.school){const b=el.querySelector(".sb");if(b)b.style.viewTransitionName="school-badge";S.school=d.school;return go("school","fwd")}
+  if(d.filter){return morph(()=>{S.filter=d.filter;save();render()})}
+  if(d.status){if(navigator.vibrate)navigator.vibrate(10);return morph(()=>{S.status[S.school]=d.status;save();render()})}
+  if(d.day){return morph(()=>{S.calDay=d.day;save();render()})}
+  if(d.month){return morph(()=>{const[y,m]=parts(S.cal),dt=new Date(y,m-1+(+d.month),1);S.cal=`${dt.getFullYear()}-${pad(dt.getMonth()+1)}`;S.calDay=S.cal+"-01";save();render()},+d.month>0?"fwd":"back")}
+  if(d.budget){return morph(()=>{S.budget=+d.budget;save();render()})}
   const a=d.act;
   if(a==="od"){S.showOd=!S.showOd;save();return render()}
-  if(a==="next"){S.cursor++;save();return render()}
+  if(a==="next"){return morph(()=>{S.cursor++;save();render()},"fwd")}
   if(a==="undo"){const u=toast&&toast.undo;toast=null;if(u)u();return render()}
   if(a==="search"){sheet={k:"search",q:"",focus:1};return render()}
   if(a==="menu"){sheet={k:"menu"};return render()}
@@ -306,6 +316,19 @@ app.addEventListener("click",e=>{
     catch(_){document.getElementById("msg").textContent="That doesn't look like a Uni/27 backup."}return}
 });
 app.addEventListener("input",e=>{if(e.target.id==="q"){sheet.q=e.target.value;sheet.focus=1;render()}});
+
+/* Swipes: left/right between tabs, left on the Now Playing card skips ahead, right on a school goes back */
+let sx=0,sy=0,st0=0,swipeEl=null;
+app.addEventListener("touchstart",e=>{if(sheet)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st0=Date.now();swipeEl=e.target},{passive:true});
+app.addEventListener("touchend",e=>{
+  if(sheet||!swipeEl)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-st0>600)return;
+  if(swipeEl.closest(".scroll[style*='overflow-x']"))return;
+  if(swipeEl.closest(".hero")&&dx<0){return morph(()=>{S.cursor++;save();render()},"fwd")}
+  if(S.view==="school"){if(dx>0)go("schools","back");return}
+  const tabs=TABS.map(x=>x[0]),i=tabs.indexOf(S.view),j=i+(dx<0?1:-1);
+  if(j>=0&&j<tabs.length)go(tabs[j],dx<0?"fwd":"back");
+},{passive:true});
 
 /* Android back button: close a sheet, leave a school, then go home */
 function onBack(){if(sheet){sheet=null;render();return true}if(S.view==="school"){go("schools");return true}if(S.view!=="today"){go("today");return true}return false}
